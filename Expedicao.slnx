@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Compartilhado/Compartilhado.csproj" />
+    <Project Path="src/Expedicao.Aplicacao/Expedicao.Aplicacao.csproj" />
+    <Project Path="src/Expedicao.Dominio/Expedicao.Dominio.csproj" />
+    <Project Path="src/Expedicao.Infraestrutura/Expedicao.Infraestrutura.csproj" />
+    <Project Path="src/Expedicao.Web/Expedicao.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Expedicao.Testes/Expedicao.Testes.csproj" />
+  </Folder>
+</Solution>

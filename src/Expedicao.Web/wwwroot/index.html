@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expedição de Cargas</title>
+  <link rel="stylesheet" href="estilo.css?v=7">
+</head>
+<body>
+  <header>
+    <h1>Expedição de Cargas <span id="area" class="area" hidden></span></h1>
+    <div id="operador"></div>
+  </header>
+
+  <p id="erro" class="erro" hidden></p>
+
+  <main id="entrada" class="entrada" hidden>
+    <section>
+      <h2>Como você quer entrar?</h2>
+      <p class="nota">O acesso é feito com a conta Google. O perfil escolhido define o que você pode fazer.</p>
+      <div class="opcoes-de-entrada">
+        <a class="botao" href="/login?perfil=Operador">Entrar como Operador</a>
+        <a class="botao" href="/login?perfil=Motorista">Entrar como Motorista</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="painel" hidden>
+    <nav class="abas" role="tablist">
+      <button role="tab" data-modulo="Operador" data-aba="aba-pedidos">Pedidos</button>
+      <button role="tab" data-modulo="Operador" data-aba="aba-cargas">Cargas</button>
+      <button role="tab" data-modulo="Operador" data-aba="aba-veiculos">Veículos</button>
+      <button role="tab" data-modulo="Operador" data-aba="aba-notificacoes">Notificações <span id="total-de-avisos" class="contador" hidden></span></button>
+      <button role="tab" data-modulo="Motorista" data-aba="aba-entregas">Entregas</button>
+    </nav>
+
+    <main>
+      <section id="aba-pedidos" role="tabpanel">
+        <h2>Pedidos aprovados das lojas</h2>
+        <p class="nota">Cadastre aqui os pedidos que as lojas já aprovaram. Eles ficam disponíveis para montar cargas.</p>
+        <form id="form-pedido">
+          <select name="lojaId" id="lojas" required></select>
+          <input name="pesoKg" type="number" min="1" step="1" placeholder="Peso (kg)" required>
+          <button>Cadastrar pedido</button>
+        </form>
+        <table>
+          <thead><tr><th>Loja</th><th>Peso (kg)</th><th>Situação</th></tr></thead>
+          <tbody id="pedidos"></tbody>
+        </table>
+      </section>
+
+      <section id="aba-cargas" role="tabpanel" hidden>
+        <h2>Montar carga</h2>
+        <p class="nota">A carga fica "Entregue" quando o motorista confirma a entrega em todas as lojas de destino. Só então o caminhão fica livre para outra carga.</p>
+        <form id="form-carga">
+          <select name="veiculoId" id="opcoes-de-veiculo" required></select>
+          <select name="criterio">
+            <option value="PorPeso">Encher o caminhão (maiores primeiro)</option>
+            <option value="PorPrioridadeDaLoja">Lojas prioritárias primeiro</option>
+          </select>
+          <button>Montar e alocar</button>
+        </form>
+        <table>
+          <thead><tr><th>Carga</th><th>Veículo</th><th>Peso</th><th>Situação</th><th></th></tr></thead>
+          <tbody id="cargas"></tbody>
+        </table>
+      </section>
+
+      <section id="aba-veiculos" role="tabpanel" hidden>
+        <h2>Veículos</h2>
+        <form id="form-veiculo">
+          <select name="tipo">
+            <option value="CaminhaoGrande">Caminhão grande</option>
+            <option value="CaminhaoPequeno">Caminhão pequeno</option>
+          </select>
+          <input name="placa" placeholder="Placa" required>
+          <button>Registrar veículo</button>
+        </form>
+        <table>
+          <thead><tr><th>Placa</th><th>Modelo</th><th>Capacidade (kg)</th><th>Situação</th></tr></thead>
+          <tbody id="veiculos"></tbody>
+        </table>
+      </section>
+
+      <section id="aba-notificacoes" role="tabpanel" hidden>
+        <h2>Notificações enviadas às lojas</h2>
+        <p class="nota">Push simulado. Com o Firebase configurado, os avisos vão para o dispositivo de cada loja.</p>
+        <form>
+          <select id="filtro-de-loja">
+            <option value="">Todas as lojas</option>
+          </select>
+        </form>
+        <ul id="avisos"></ul>
+      </section>
+
+      <section id="aba-entregas" role="tabpanel" hidden>
+        <h2>Entregas em andamento</h2>
+        <p class="nota">Confirme a entrega ao descarregar em cada loja. A loja recebe uma notificação.</p>
+        <div id="entregas"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js?v=13"></script>
+</body>
+</html>
