@@ -136,15 +136,21 @@ O sistema escolhe o modo de login sozinho, ao iniciar:
 
 | Situação | Modo | O que acontece ao clicar em "Entrar como …" |
 |---|---|---|
-| **Sem** credenciais do Google configuradas (o padrão de quem baixa o projeto) | **Simulado** | Entra direto com uma conta de demonstração do perfil escolhido, sem ir ao Google e sem senha |
-| **Com** `ClientId` e `ClientSecret` configurados | **Real** | Redireciona para a página de login do Google; o perfil escolhido fica gravado junto com a identidade |
+| **Sem** credenciais do Google configuradas (o padrão de quem baixa o projeto) | **Simulado** | Entra direto no perfil escolhido, sem ir ao Google |
+| **Com** `ClientId` e `ClientSecret` configurados | **Real** | Redireciona para a página de login do Google; a pessoa entra com a própria conta, e o perfil escolhido fica gravado junto com a identidade |
 
-As contas de demonstração do modo simulado são:
-
-| Perfil | Nome exibido | E-mail |
-|---|---|---|
-| Operador | Operador de expedição (demonstração) | operador.demonstracao@gmail.com |
-| Motorista | Motorista (demonstração) | motorista.demonstracao@gmail.com |
+> **No modo simulado não existe usuário nem senha.** Basta clicar em **Entrar como Operador** ou
+> **Entrar como Motorista**. O sistema cria a sessão na hora, com uma identidade fictícia fixa no código
+> (`LoginGoogleSimulado`), só para a tela ter um nome para mostrar e para imitar o que o login real do
+> Google entrega:
+>
+> | Perfil | Nome exibido | E-mail (fictício) |
+> |---|---|---|
+> | Operador | Operador de expedição (demonstração) | operador@example.com |
+> | Motorista | Motorista (demonstração) | motorista@example.com |
+>
+> Esses e-mails usam o domínio `example.com`, reservado para exemplos. Não são contas reais, ninguém
+> faz login com eles, e o sistema nunca envia nada para eles.
 
 As credenciais do Google do autor **não estão no repositório**, porque são segredos. Por isso quem baixa o
 projeto sempre começa no modo simulado. O login real foi implementado e testado na máquina do autor; para

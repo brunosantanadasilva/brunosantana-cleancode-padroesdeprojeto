@@ -8,8 +8,8 @@ public sealed class LoginGoogleSimulado : ModoDeLogin
     private static readonly IReadOnlyDictionary<string, ContaDeDemonstracao> ContaDoPerfil =
         new Dictionary<string, ContaDeDemonstracao>
         {
-            [Perfis.Operador] = new("Operador de expedição (demonstração)", "operador.demonstracao@gmail.com"),
-            [Perfis.Motorista] = new("Motorista (demonstração)", "motorista.demonstracao@gmail.com")
+            [Perfis.Operador] = new("Operador de expedição (demonstração)", "operador@example.com"),
+            [Perfis.Motorista] = new("Motorista (demonstração)", "motorista@example.com")
         };
 
     protected override void RegistrarProvedor(AuthenticationBuilder autenticacao)
